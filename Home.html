@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payoo | Login</title>
+    <!--tailwind+daisy-->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon" />
+
+    <!--font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--icon-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      * {
+        font-family: "Outfit", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen max-w-md mx-auto bg-base-200">
+    <header class="sticky top-0 z-10">
+      <section class="border-b border-gray-200 px-6 py-3 mx-auto bg-white">
+        <div class="flex justify-between items-center">
+          <div class="left flex gap-1">
+            <div class="logo w-[60px]">
+              <img src="./assets/Logo.png" alt="" />
+            </div>
+            <div class="balance-info">
+              <h2 class="text-xl font-bold">
+                $ <span id="balance">45000</span>
+              </h2>
+              <p class="text-neutral/50">Available Balance</p>
+            </div>
+          </div>
+          <div class="right">
+            <a href="./index.html" class="btn rounded-xl"
+              ><i class="fa-solid fa-arrow-right-from-bracket"></i
+              ><span>Log Out</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <section class="px-8 py-6 bg-white rounded-b-3xl">
+      <div class="space-y-5">
+        <h2 class="text-3xl font-bold">
+          Welcome to Pay<span class="text-[#7460ff]">oo</span>
+        </h2>
+        <p class="text-neutral/50">
+          Enjoy easy and convenient financial services with us. Cashout charge
+          is low and
+        </p>
+      </div>
+
+      <div class="btn-menu grid grid-cols-3 gap-4 py-8">
+        <button
+          class="btn btn-primary btn-soft flex-col h-32 w-full p-3 rounded-2xl items-center justify-center"
+        >
+          <img src="./assets/opt-1.png" alt="" />
+          <p class="">Add Money</p>
+        </button>
+        <button
+          class="btn btn-primary btn-soft flex-col h-32 w-full p-3 rounded-2xl items-center justify-center"
+        >
+          <img src="./assets/opt-2.png" alt="" />
+          <p class="">Cashout</p>
+        </button>
+        <button
+          class="btn btn-primary btn-soft flex-col h-32 w-full p-3 rounded-2xl items-center justify-center"
+        >
+          <img src="./assets/opt-3.png" alt="" />
+          <p class="">Transfer Money</p>
+        </button>
+        <button
+          class="btn btn-primary btn-soft flex-col h-32 w-full p-3 rounded-2xl items-center justify-center"
+        >
+          <img src="./assets/opt-4.png" alt="" />
+          <p class="">Get Bonus</p>
+        </button>
+        <button
+          class="btn btn-primary btn-soft flex-col h-32 w-full p-3 rounded-2xl items-center justify-center"
+        >
+          <img src="./assets/opt-5.png" alt="" />
+          <p class="">Pay Bill</p>
+        </button>
+        <button
+          class="btn btn-primary btn-soft flex-col h-32 w-full p-3 rounded-2xl items-center justify-center"
+        >
+          <img src="./assets/opt-6.png" alt="" />
+          <p class="">Transactions</p>
+        </button>
+      </div>
+    </section>
+
+    <section
+      id="add-money"
+      class="add-money card w-11/12 mx-auto mt-8 space-y-3"
+    >
+      <h3 class="font-semibold text-xl">Add Money</h3>
+      <div class="card-body bg-base-100 rounded-3xl">
+        <fieldset class="fieldset space-y-1">
+          <label class="label text-black font-semibold">Select A Bank</label>
+          <select
+            id="add-select-bank"
+            class="add-select-bank select border-none bg-base-200 rounded-full"
+          >
+            <option disabled selected>Select Bank</option>
+            <option value="DBBL">DBBL</option>
+            <option value="IBBL">IBBL</option>
+            <option value="City-Bank">City Bank</option>
+          </select>
+          <label class="label text-black font-semibold"
+            >Bank Account Number</label
+          >
+          <input
+            id="add-bank-account-number"
+            maxlength="11"
+            minlength="11"
+            type="text"
+            class="add-bank-account-number input rounded-full border-none bg-neutral-100"
+            placeholder="Enter 11 digit account number"
+          />
+          <label class="label text-black font-semibold">Amount to Add</label>
+          <input
+            id="add-amount"
+            type="number"
+            class="add-amount input rounded-full border-transparent bg-neutral-100"
+            placeholder="Add Amount to withdraw"
+          />
+          <label class="label text-black font-semibold">Pin Number</label>
+          <input
+            id="add-money-pin"
+            type="password"
+            class="add-money-pin input rounded-full border-transparent bg-neutral-100"
+            placeholder="Enter 8 digit pin number"
+          />
+          <button
+            id="add-money-btn"
+            class="btn btn-primary rounded-full mt-4 font-semibold text-xl shadow-none"
+          >
+            Add Money
+          </button>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="cashout card w-11/12 mx-auto mt-8 space-y-3 hidden">
+      <h3 class="font-semibold text-xl">Cash Out</h3>
+      <div class="card-body bg-base-100 rounded-3xl">
+        <fieldset class="fieldset space-y-1">
+          <label class="label text-black font-semibold">Agent Number</label>
+          <input
+            id="agent-number"
+            maxlength="11"
+            minlength="11"
+            type="text"
+            class="input rounded-full border-none bg-neutral-100"
+            placeholder="Enter 11 digit number"
+          />
+          <label class="label text-black font-semibold">Amount</label>
+          <input
+            id="amount"
+            maxlength="11"
+            minlength="11"
+            type="text"
+            class="input rounded-full border-none bg-neutral-100"
+            placeholder="Enter amount to withdraw"
+          />
+          <label class="label text-black font-semibold">Pin Number</label>
+          <input
+            id="pin-number"
+            type="password"
+            class="input rounded-full border-transparent bg-neutral-100"
+            placeholder="Enter 4 Digit Pin"
+          />
+          <button
+            id="cashout-btn"
+            class="btn btn-primary rounded-full mt-4 font-semibold text-xl shadow-none"
+          >
+            Withdraw Money
+          </button>
+        </fieldset>
+      </div>
+    </section>
+
+    <script src="./common.js"></script>
+    <script src="./addMoney.js"></script>
+    <script src="./cashout.js"></script>
+  </body>
+</html>
