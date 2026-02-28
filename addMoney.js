@@ -19,6 +19,21 @@ document.getElementById("add-money-btn").addEventListener("click",function(){
     if(addPinNumber==="12345678"){
         alert(`Add Money Success From ${selectBank} at ${new Date}`)
         setBalance(newBalance)
+
+
+        let history = document.getElementById("history-container");
+
+        let newHistory = document.createElement("div");
+
+        newHistory.innerHTML = `
+<div class="p-5 transaction-card bg-base-100">
+          Add Money Success From ${selectBank}, acc no ${bankAccountNumber} at ${new Date()}
+        </div>
+`;
+
+history.append(newHistory)
+
+
     }else{
         alert("Invalid Pin")
         return

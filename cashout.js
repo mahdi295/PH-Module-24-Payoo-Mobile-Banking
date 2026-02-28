@@ -30,6 +30,20 @@ document.getElementById("cashout-btn").addEventListener("click", function () {
     alert("Cashout Successfull");
     setBalance(newBalance)
     console.log(newBalance);
+
+    let history = document.getElementById("history-container");
+
+    let newHistory = document.createElement("div");
+
+    newHistory.innerHTML = `
+<div class="p-5 transaction-card bg-base-100">
+          CashOut Success ${cashAmount}, agent no. ${cashoutNumber} at ${new Date()}
+        </div>
+`;
+
+    history.append(newHistory);
+
+
   } else {
     alert("Invalid Pin");
     return;

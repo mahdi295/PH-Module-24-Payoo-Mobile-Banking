@@ -23,3 +23,29 @@ function setBalance(value){
 }
 
 
+//id > hide all > show all
+
+function showOnly(id){
+    let addMoney = document.getElementById("add-money");
+    addMoney.classList.add("hidden");
+
+    let cashOut = document.getElementById("cashout");
+    cashOut.classList.add("hidden");
+
+    let transferMoney = document.getElementById("transfer-money");
+    transferMoney.classList.add("hidden")
+
+    let history = document.getElementById("history");
+    history.classList.add("hidden")
+
+    let selected=document.getElementById(id)
+    selected.classList.remove("hidden")
+}
+
+
+
+//history
+
+
+
+
